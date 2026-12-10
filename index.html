@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лампы, бумага и посуда для рабочего стола. Демо-магазин Бюро.">
+  <title>Бюро — вещи для рабочего стола</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="photo.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#" aria-label="Бюро, в начало"><i aria-hidden="true">✷</i> бюро.</a>
+      <nav aria-label="Магазин"><a href="#catalog">Каталог</a><a href="#about">О магазине</a></nav>
+      <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Коллекция для рабочего стола</p>
+        <h1 id="hero-title">Стол, за которым хочется сесть.</h1>
+        <p>Лампы, блокноты и посуда для пространства, где вы работаете каждый день.</p>
+        <a class="primary" href="#catalog">Смотреть каталог <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Кобальтовая лампа, кремовый блокнот и ребристый стакан на деревянном столе"></div>
+    </section>
+    <section class="catalog shell" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-top">
+        <div><h2 id="catalog-title">На стол</h2><p>Коллекция из трёх предметов</p></div>
+        <div class="filters" role="group" aria-label="Категории товаров">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="light" aria-pressed="false">Свет</button>
+          <button type="button" data-filter="paper" aria-pressed="false">Бумага</button>
+          <button type="button" data-filter="glass" aria-pressed="false">Посуда</button>
+        </div>
+      </div>
+      <div class="products">
+        <article class="product" data-category="light">
+          <div class="product-photo lamp" aria-hidden="true"></div>
+          <div class="product-body"><p>Кобальт · металл</p><h3>Лампа Купол</h3><div><strong>6 900 ₽</strong><button type="button" data-add="lamp" aria-label="Добавить лампу Купол">В корзину <span aria-hidden="true">+</span></button></div></div>
+        </article>
+        <article class="product" data-category="paper">
+          <div class="product-photo book" aria-hidden="true"></div>
+          <div class="product-body"><p>Кремовый · A5</p><h3>Блокнот Поля</h3><div><strong>1 280 ₽</strong><button type="button" data-add="book" aria-label="Добавить блокнот Поля">В корзину <span aria-hidden="true">+</span></button></div></div>
+        </article>
+        <article class="product" data-category="glass">
+          <div class="product-photo glass" aria-hidden="true"></div>
+          <div class="product-body"><p>Ребристое стекло · 300 мл</p><h3>Стакан Грань</h3><div><strong>840 ₽</strong><button type="button" data-add="glass" aria-label="Добавить стакан Грань">В корзину <span aria-hidden="true">+</span></button></div></div>
+        </article>
+      </div>
+      <p class="sr" id="announcement" role="status"></p>
+    </section>
+  </main>
+  <footer id="about"><div class="shell footer-inner">
+    <a class="wordmark" href="#"><i aria-hidden="true">✷</i> бюро.</a><p>Демонстрационный магазин AiVanta. Оплата отключена.</p><a href="#catalog">К каталогу ↑</a>
+  </div></footer>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <header class="dialog-header"><h2 id="cart-title">Корзина</h2><button type="button" id="close-cart" aria-label="Закрыть корзину">×</button></header>
+    <div id="cart-items"></div>
+    <div class="cart-bottom" id="cart-bottom" hidden>
+      <div class="total"><strong>Итого</strong><strong id="cart-total"></strong></div>
+      <button id="checkout" class="primary" type="button">Оформить тестовый заказ</button>
+    </div>
+    <p id="order-status" role="status" hidden></p>
+  </dialog>
+</body>
+</html>
